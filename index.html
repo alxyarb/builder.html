@@ -3,52 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chicken Builder | Софт для учеников</title>
+    <title>Chicken Builder | Private Access</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f111a; color: white; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-        .card { background: #1c1f2e; padding: 30px; border-radius: 20px; width: 100%; max-width: 500px; box-shadow: 0 15px 35px rgba(0,0,0,0.7); border: 1px solid #2d324a; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f111a; color: white; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; justify-content: center; margin: 0; }
+        
+        /* ЭКРАН ПАРОЛЯ */
+        #auth-screen { background: #1c1f2e; padding: 40px; border-radius: 20px; border: 1px solid #2d324a; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.7); }
+        
+        /* ОСНОВНОЙ КОНТЕНТ (скрыт по умолчанию) */
+        #main-content { display: none; width: 100%; max-width: 500px; flex-direction: column; align-items: center; }
+
+        .card { background: #1c1f2e; padding: 30px; border-radius: 20px; width: 100%; box-shadow: 0 15px 35px rgba(0,0,0,0.7); border: 1px solid #2d324a; box-sizing: border-box; }
         h2 { color: #ffcc00; text-align: center; margin-top: 0; text-transform: uppercase; letter-spacing: 2px; }
         label { display: block; margin-top: 15px; font-size: 13px; color: #888; font-weight: bold; text-transform: uppercase; }
         input { width: 100%; padding: 14px; margin-top: 6px; border-radius: 10px; border: 1px solid #333; background: #0f111a; color: white; box-sizing: border-box; font-size: 15px; }
         input:focus { border-color: #ffcc00; outline: none; box-shadow: 0 0 10px rgba(255, 204, 0, 0.2); }
-        button { width: 100%; padding: 16px; margin-top: 30px; background: linear-gradient(180deg, #ffcc00 0%, #ff9900 100%); border: none; border-radius: 12px; font-weight: 900; cursor: pointer; font-size: 16px; color: #1a1d29; text-transform: uppercase; }
+        
+        button { width: 100%; padding: 16px; margin-top: 25px; background: linear-gradient(180deg, #ffcc00 0%, #ff9900 100%); border: none; border-radius: 12px; font-weight: 900; cursor: pointer; font-size: 16px; color: #1a1d29; text-transform: uppercase; }
         button:active { transform: scale(0.98); }
-        #outputWrapper { display: none; width: 100%; max-width: 500px; margin-top: 30px; }
+
+        #outputWrapper { display: none; width: 100%; margin-top: 30px; }
         textarea { width: 100%; height: 250px; background: #050505; color: #00ff00; padding: 15px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 12px; box-sizing: border-box; border: 1px solid #222; resize: none; }
         .copy-hint { color: #4cd137; font-size: 14px; margin-bottom: 8px; font-weight: bold; text-align: center; }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <h2>CHICKEN BUILDER</h2>
-    <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 20px;">Генератор персонального кода для твоих учеников</p>
-    
-    <label>Токен бота (из BotFather):</label>
-    <input type="text" id="token" placeholder="Пример: 8773841869:AAFyVcKX...">
-
-    <label>ID канала (с @ или -100...):</label>
-    <input type="text" id="channel" placeholder="Пример: @my_crypto_channel">
-
-    <label>Ссылка на Mini App (Твой GitHub index.html):</label>
-    <input type="text" id="miniapp" placeholder="https://alxyarb.github.io/my-tma/index.html">
-
-    <label>Реф. ссылка (Казино):</label>
-    <input type="text" id="reflink" placeholder="https://jetton.direct/...">
-
-    <label>Ссылка на Поддержку:</label>
-    <input type="text" id="support" placeholder="https://t.me/tier1soft">
-
-    <button onclick="generate()">СГЕНЕРИРОВАТЬ КОД</button>
+<div id="auth-screen">
+    <h2>Access Denied</h2>
+    <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Введите пароль для доступа к генератору</p>
+    <input type="password" id="passInput" placeholder="Введите пароль...">
+    <button onclick="checkPass()">ВОЙТИ</button>
 </div>
 
-<div id="outputWrapper">
-    <div class="copy-hint">✅ Код готов! Инструкция внутри:</div>
-    <textarea id="resultCode" readonly></textarea>
-    <button style="background: #333; color: white; margin-top: 10px;" onclick="copyCode()">СКОПИРОВАТЬ В БУФЕР</button>
+<div id="main-content">
+    <div class="card">
+        <h2>CHICKEN BUILDER</h2>
+        <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 20px;">Генератор персонального кода</p>
+        
+        <label>Токен бота (BotFather):</label>
+        <input type="text" id="token" placeholder="Пример: 12345678:ABCDE...">
+
+        <label>ID канала (с @ или -100...):</label>
+        <input type="text" id="channel" placeholder="Пример: @channel_name">
+
+        <label>Ссылка на Mini App (Твой GitHub index.html):</label>
+        <input type="text" id="miniapp" placeholder="https://username.github.io/my-tma/index.html">
+
+        <label>Реф. ссылка (Казино):</label>
+        <input type="text" id="reflink" placeholder="https://casino-link.com/...">
+
+        <label>Ссылка на Поддержку:</label>
+        <input type="text" id="support" placeholder="https://t.me/support_user">
+
+        <button onclick="generate()">СГЕНЕРИРОВАТЬ КОД</button>
+    </div>
+
+    <div id="outputWrapper">
+        <div class="copy-hint">✅ Код готов! Инструкция внутри:</div>
+        <textarea id="resultCode" readonly></textarea>
+        <button style="background: #333; color: white; margin-top: 10px;" onclick="copyCode()">СКОПИРОВАТЬ В БУФЕР</button>
+    </div>
 </div>
 
 <script>
+function checkPass() {
+    const pass = document.getElementById('passInput').value;
+    if (pass === "1061") {
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'flex';
+    } else {
+        alert("Неверный пароль!");
+    }
+}
+
+// Дозволяем вход по нажатию Enter
+document.getElementById('passInput').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') checkPass();
+});
+
 function generate() {
     const token = document.getElementById('token').value.trim();
     const channel = document.getElementById('channel').value.trim();
@@ -186,7 +219,7 @@ function copyCode() {
     const textarea = document.getElementById("resultCode");
     textarea.select();
     document.execCommand("copy");
-    alert("Скопировано! Отправь это ученику.");
+    alert("Скопировано!");
 }
 </script>
 
