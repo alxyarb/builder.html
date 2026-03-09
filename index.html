@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Builder | Софт для учеников</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f111a; color: white; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .card { background: #1c1f2e; padding: 30px; border-radius: 20px; width: 100%; max-width: 500px; box-shadow: 0 15px 35px rgba(0,0,0,0.7); border: 1px solid #2d324a; }
+        h2 { color: #ffcc00; text-align: center; margin-top: 0; text-transform: uppercase; letter-spacing: 2px; }
+        label { display: block; margin-top: 15px; font-size: 13px; color: #888; font-weight: bold; text-transform: uppercase; }
+        input { width: 100%; padding: 14px; margin-top: 6px; border-radius: 10px; border: 1px solid #333; background: #0f111a; color: white; box-sizing: border-box; font-size: 15px; }
+        input:focus { border-color: #ffcc00; outline: none; box-shadow: 0 0 10px rgba(255, 204, 0, 0.2); }
+        button { width: 100%; padding: 16px; margin-top: 30px; background: linear-gradient(180deg, #ffcc00 0%, #ff9900 100%); border: none; border-radius: 12px; font-weight: 900; cursor: pointer; font-size: 16px; color: #1a1d29; text-transform: uppercase; }
+        button:active { transform: scale(0.98); }
+        #outputWrapper { display: none; width: 100%; max-width: 500px; margin-top: 30px; }
+        textarea { width: 100%; height: 250px; background: #050505; color: #00ff00; padding: 15px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 12px; box-sizing: border-box; border: 1px solid #222; resize: none; }
+        .copy-hint { color: #4cd137; font-size: 14px; margin-bottom: 8px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>CHICKEN BUILDER</h2>
+    <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 20px;">Генератор персонального кода для твоих учеников</p>
+    
+    <label>Токен бота (из BotFather):</label>
+    <input type="text" id="token" placeholder="Пример: 8773841869:AAFyVcKX...">
+
+    <label>ID канала (с @ или -100...):</label>
+    <input type="text" id="channel" placeholder="Пример: @my_crypto_channel">
+
+    <label>Ссылка на Mini App (Твой GitHub index.html):</label>
+    <input type="text" id="miniapp" placeholder="https://alxyarb.github.io/my-tma/index.html">
+
+    <label>Реф. ссылка (Казино):</label>
+    <input type="text" id="reflink" placeholder="https://jetton.direct/...">
+
+    <label>Ссылка на Поддержку:</label>
+    <input type="text" id="support" placeholder="https://t.me/tier1soft">
+
+    <button onclick="generate()">СГЕНЕРИРОВАТЬ КОД</button>
+</div>
+
+<div id="outputWrapper">
+    <div class="copy-hint">✅ Код готов! Инструкция внутри:</div>
+    <textarea id="resultCode" readonly></textarea>
+    <button style="background: #333; color: white; margin-top: 10px;" onclick="copyCode()">СКОПИРОВАТЬ В БУФЕР</button>
+</div>
+
+<script>
+function generate() {
+    const token = document.getElementById('token').value.trim();
+    const channel = document.getElementById('channel').value.trim();
+    const miniapp = document.getElementById('miniapp').value.trim();
+    const reflink = document.getElementById('reflink').value.trim();
+    const support = document.getElementById('support').value.trim();
+
+    if(!token || !channel || !miniapp) { alert("Заполни Bot Token, Channel ID и Mini App!"); return; }
+
+    const code = `var TOKEN = "${token}";
+var CHANNEL_ID = "${channel}"; 
+var MINI_APP_URL = "${miniapp}";
+var REG_URL = "${reflink}";
+var SUPPORT_URL = "${support}";
+var VIDEO_URL = "https://youtu.be/gy94Rp1ykCw?si=MlnN1V841XJLh7PY";
+
+var IMG_OSNOVA = "https://alxyarb.github.io/my-tma/osnova.png"; 
+var IMG_PADDLE = "https://alxyarb.github.io/my-tma/paddle.png";
+var IMG_GUID = "https://alxyarb.github.io/my-tma/guid.png";
+
+var TEXTS = {
+  'ru': { 'back': "⬅️ Назад", 'sub_req': "🛑 Подпишись на канал, чтобы получить бесплатный доступ к боту!", 'sub_btn': "ПОДПИСАТЬСЯ 🔄", 'check_btn': "Я ПОДПИСАЛСЯ ✅", 'reg_req': "Почти готово! 🚀\\n\\n1. Обязательно зарегистрируйся на сайте по кнопке ниже, чтобы софт начал работать правильно!\\n2. После регистрации, нажми на кнопку подтверждения и начинай зарабатывать.", 'reg_btn': "ЗАРЕГИСТРИРОВАТЬСЯ 🎰", 'confirm_btn': "ПОДТВЕРДИТЬ ✅", 'supp': "Тех.Поддержка 👨‍💻", 'play': "ИГРАТЬ 🍗", 'how': "Как играть? ❓", 'final': "Все готово! Нажимай 'ИГРАТЬ' и следуй сигналам.", 'err': "❌ Вы всё еще не подписаны на канал!" },
+  'uk': { 'back': "⬅️ Назад", 'sub_req': "🛑 Підпишись на канал, щоб отримати безкоштовний доступ до бота!", 'sub_btn': "ПІДПИСАТИСЯ 🔄", 'check_btn': "Я ПІДПИСАВСЯ ✅", 'reg_req': "Майже готово! 🚀\\n\\n1. Обов'язково зареєструйся на сайті за кнопкою нижче, щоб софт почав працювати правильно!\\n2. Після реєстрації, натисни на кнопку підтвердження.", 'reg_btn': "ЗАРЕЄСТРУВАТИСЯ 🎰", 'confirm_btn': "ПІДТВЕРДИТІ ✅", 'supp': "Підтримка 👨‍💻", 'play': "ГРАТИ 🍗", 'how': "Как грати? ❓", 'final': "Все готово! Натискай 'ГРАТИ' та дотримуйся сигналів.", 'err': "❌ Ви все ще не підписані!" },
+  'kk': { 'back': "⬅️ Артқа", 'sub_req': "🛑 Ботқа тегін кіру үшін каналға жазылыңыз!", 'sub_btn': "ЖАЗЫЛУ 🔄", 'check_btn': "ЖАЗЫЛДЫМ ✅", 'reg_req': "Дайын дерлік! 🚀\\n\\n1. Софт дұрыс жұмыс істеуі үшін төмендегі түйме арқылы сайтқа тіркеліңіз!\\n2. Тіркелгеннен кейін растау түймесін басыңыз.", 'reg_btn': "ТІРКЕЛУ 🎰", 'confirm_btn': "РАСТАУ ✅", 'supp': "Қолдау 👨‍💻", 'play': "ОЙНАУ 🍗", 'how': "Қалай ойнау керек? ❓", 'final': "Барлығы дайын! 'ОЙНАУ' түймесін басып, сигналдарды орындаңыз.", 'err': "❌ Жазылмағансыз!" },
+  'en': { 'back': "⬅️ Back", 'sub_req': "🛑 Subscribe to the channel to get free access!", 'sub_btn': "SUBSCRIBE 🔄", 'check_btn': "I SUBSCRIBED ✅", 'reg_req': "Almost ready! 🚀\\n\\n1. Be sure to register on the site using the button below so the software starts working correctly!\\n2. After registration, click on the confirmation button.", 'reg_btn': "REGISTRATION 🎰", 'confirm_btn': "CONFIRM ✅", 'supp': "Support 👨‍💻", 'play': "PLAY 🍗", 'how': "How to play? ❓", 'final': "Everything is ready! Press 'PLAY' and follow the signals.", 'err': "❌ You are still not subscribed!" }
+};
+
+function doPost(e) {
+  try {
+    var update = JSON.parse(e.postData.contents);
+    if (update.message && update.message.text) {
+      var chatId = update.message.chat.id;
+      if (update.message.text === "/start") sendLangMenu(chatId);
+    } else if (update.callback_query) {
+      handleCallback(update.callback_query);
+    }
+  } catch (err) { console.log(err); }
+}
+
+function handleCallback(query) {
+  var chatId = query.message.chat.id;
+  var msgId = query.message.message_id;
+  var data = query.data;
+  var userId = query.from.id;
+  if (data.indexOf("lang_") === 0) {
+    var lang = data.replace("lang_", "");
+    deleteMessage(chatId, msgId);
+    sendSubMenu(chatId, lang);
+  } else if (data === "back_lang") {
+    deleteMessage(chatId, msgId);
+    sendLangMenu(chatId);
+  } else if (data.indexOf("check_sub_") === 0) {
+    var l = data.replace("check_sub_", "");
+    if (checkSubscription(userId)) {
+      deleteMessage(chatId, msgId);
+      sendRegMenu(chatId, l);
+    } else {
+      answerCallback(query.id, TEXTS[l].err);
+    }
+  } else if (data.indexOf("confirm_reg_") === 0) {
+    var l = data.replace("confirm_reg_", "");
+    deleteMessage(chatId, msgId);
+    sendFinalMenu(chatId, l);
+  } else if (data.indexOf("back_reg_") === 0) {
+    var l = data.replace("back_reg_", "");
+    deleteMessage(chatId, msgId);
+    sendRegMenu(chatId, l);
+  }
+}
+
+function checkSubscription(userId) {
+  var url = "https://api.telegram.org/bot" + TOKEN + "/getChatMember?chat_id=" + CHANNEL_ID + "&user_id=" + userId;
+  try {
+    var response = JSON.parse(UrlFetchApp.fetch(url, {muteHttpExceptions: true}).getContentText());
+    return (response.ok && ["member", "administrator", "creator"].indexOf(response.result.status) !== -1);
+  } catch (e) { return false; }
+}
+
+function sendLangMenu(chatId) {
+  var kb = { inline_keyboard: [
+    [{text: "🇷🇺 Русский", callback_data: "lang_ru"}, {text: "🇺🇦 Українська", callback_data: "lang_uk"}],
+    [{text: "🇰🇿 Қазақша", callback_data: "lang_kk"}, {text: "🇺🇸 English", callback_data: "lang_en"}]
+  ]};
+  sendPhoto(chatId, IMG_OSNOVA, "Choose language / Выберите язык:", kb);
+}
+
+function sendSubMenu(chatId, lang) {
+  var kb = { inline_keyboard: [
+    [{text: TEXTS[lang].sub_btn, url: "https://t.me/" + CHANNEL_ID.replace("@","")}],
+    [{text: TEXTS[lang].check_btn, callback_data: "check_sub_" + lang}],
+    [{text: TEXTS[lang].back, callback_data: "back_lang"}]
+  ]};
+  sendPhoto(chatId, IMG_OSNOVA, TEXTS[lang].sub_req, kb);
+}
+
+function sendRegMenu(chatId, lang) {
+  var kb = { inline_keyboard: [
+    [{text: TEXTS[lang].reg_btn, url: REG_URL}],
+    [{text: TEXTS[lang].confirm_btn, callback_data: "confirm_reg_" + lang}],
+    [{text: TEXTS[lang].supp, url: SUPPORT_URL}],
+    [{text: TEXTS[lang].back, callback_data: "lang_" + lang}]
+  ]};
+  sendPhoto(chatId, IMG_PADDLE, TEXTS[lang].reg_req, kb);
+}
+
+function sendFinalMenu(chatId, lang) {
+  var kb = { inline_keyboard: [
+    [{text: TEXTS[lang].play, web_app: {url: MINI_APP_URL}}],
+    [{text: TEXTS[lang].how, url: VIDEO_URL}],
+    [{text: TEXTS[lang].supp, url: SUPPORT_URL}],
+    [{text: TEXTS[lang].back, callback_data: "back_reg_" + lang}]
+  ]};
+  sendPhoto(chatId, IMG_GUID, TEXTS[lang].final, kb);
+}
+
+function sendPhoto(chatId, photo, caption, kb) {
+  var url = "https://api.telegram.org/bot" + TOKEN + "/sendPhoto";
+  var payload = { chat_id: String(chatId), photo: photo, caption: caption, reply_markup: JSON.stringify(kb) };
+  UrlFetchApp.fetch(url, { method: "post", contentType: "application/json", payload: JSON.stringify(payload), muteHttpExceptions: true });
+}
+
+function deleteMessage(chatId, msgId) {
+  UrlFetchApp.fetch("https://api.telegram.org/bot" + TOKEN + "/deleteMessage", { method: "post", contentType: "application/json", payload: JSON.stringify({ chat_id: String(chatId), message_id: msgId }), muteHttpExceptions: true });
+}
+
+function answerCallback(id, text) {
+  UrlFetchApp.fetch("https://api.telegram.org/bot" + TOKEN + "/answerCallbackQuery", { method: "post", contentType: "application/json", payload: JSON.stringify({ callback_query_id: id, text: text, show_alert: true }), muteHttpExceptions: true });
+}`;
+
+    document.getElementById('resultCode').value = code;
+    document.getElementById('outputWrapper').style.display = 'block';
+}
+
+function copyCode() {
+    const textarea = document.getElementById("resultCode");
+    textarea.select();
+    document.execCommand("copy");
+    alert("Скопировано! Отправь это ученику.");
+}
+</script>
+
+</body>
+</html>
